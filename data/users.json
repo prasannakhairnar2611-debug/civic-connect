@@ -1,0 +1,90 @@
+[
+  {
+    "id": 1,
+    "firstName": "k",
+    "middleName": "kk",
+    "lastName": "k",
+    "email": "example123@gmail.com",
+    "password": "12345",
+    "address": "fdf",
+    "gender": "Male",
+    "createdAt": "2026-02-20T17:23:32.578Z"
+  },
+  {
+    "id": 2,
+    "firstName": "prasanna",
+    "middleName": "santosh",
+    "lastName": "khairnar",
+    "email": "prasanna426@gmail.com",
+    "password": "123456",
+    "address": "faf",
+    "gender": "Female",
+    "createdAt": "2026-02-20T20:11:48.576Z"
+  },
+  {
+    "id": 3,
+    "firstName": "himani",
+    "middleName": "d",
+    "lastName": "patil",
+    "email": "himanipatil12345@gmail.com",
+    "password": "123456",
+    "address": "SHIRPUR",
+    "gender": "Female",
+    "createdAt": "2026-02-20T21:13:29.660Z"
+  },
+  {
+    "id": 4,
+    "firstName": "harshad",
+    "middleName": "d",
+    "lastName": "koli",
+    "email": "harshadkoli123@gmail.com",
+    "password": "12345678",
+    "address": "SHIRPUR",
+    "gender": "Male",
+    "createdAt": "2026-02-20T21:14:55.932Z"
+  },
+  {
+    "id": 5,
+    "firstName": "harshad",
+    "middleName": "d",
+    "lastName": "koli",
+    "email": "harshad123@gmail.com",
+    "password": "123456",
+    "address": "SHIRPUR",
+    "gender": "Male",
+    "createdAt": "2026-02-21T01:32:42.570Z"
+  },
+  {
+    "id": 6,
+    "firstName": "prasanna",
+    "middleName": "santosh",
+    "lastName": "khairnar",
+    "email": "pk12@gmail.com",
+    "password": "182611",
+    "address": "SHIRPUR",
+    "gender": "Male",
+    "createdAt": "2026-02-21T01:34:00.027Z"
+  },
+  {
+    "id": 7,
+    "firstName": "prasanna",
+    "middleName": "santosh",
+    "lastName": "khairnar",
+    "email": "prasannakhairnar2611@gmail.com",
+    "password": "pk182611",
+    "address": "SHIRPUR",
+    "gender": "Male",
+    "createdAt": "2026-02-21T01:37:34.749Z"
+  },
+  {
+    "id": 8,
+    "firstName": "prasanna",
+    "middleName": "santosh",
+    "lastName": "khairnar",
+    "email": "prasannakhairnar11@gmail.com",
+    "password": "pk182611",
+    "address": "SHIRPUR",
+    "gender": "Male",
+    "createdAt": "2026-02-21T01:47:44.788Z"
+  }
+]

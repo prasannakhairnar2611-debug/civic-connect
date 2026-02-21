@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - CivicConnect</title>
+
+    <!-- Three.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <link rel="stylesheet" href="../shared/theme.css">
+    <link rel="stylesheet" href="../shared/navbar.css">
+
+    <style>
+        /* ===== Page-specific ===== */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding-top: 80px;
+            padding-bottom: 30px;
+        }
+
+        /* Canvas */
+        #canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+
+        /* ===== Main Wrapper ===== */
+        .wrapper {
+            width: 900px;
+        }
+
+        /* ===== Left Panel ===== */
+        .tagline {
+            font-size: 18px;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .features div {
+            margin: 10px 0;
+            font-size: 15px;
+        }
+
+        /* ===== Right Panel ===== */
+        .form-panel {
+            flex: 1.2;
+            padding: 45px 40px;
+        }
+
+        /* Name Row */
+        .name-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .name-row input {
+            flex: 1;
+        }
+
+        /* Input */
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        textarea {
+            height: 80px;
+        }
+
+        /* Button */
+        button.main {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(45deg, #06b6d4, #22d3ee);
+            color: #020617;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button.main:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(34, 211, 238, 0.6);
+        }
+
+        /* ===== Responsive ===== */
+        @media(max-width:900px) {
+            .name-row {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+        <a href="../home/home.html" class="nav-logo">CivicConnect</a>
+        <ul class="nav-menu">
+            <li><a href="../home/home.html">Home</a></li>
+            <li><a href="../about/about.html">About</a></li>
+            <li><a href="../register/register.html" class="active-link">Register</a></li>
+            <li><a href="../login/login.html">Login</a></li>
+            <li><a href="../contact/contact.html">Contact</a></li>
+        </ul>
+    </nav>
+    <script src="../shared/navbar.js"></script>
+
+
+    <canvas id="canvas"></canvas>
+
+
+    <div class="wrapper">
+
+        <!-- LEFT SIDE -->
+        <div class="info-panel">
+
+            <h1>CivicConnect</h1>
+
+            <p class="tagline">
+                Empower Your Community <br>
+                With Smart Complaints
+            </p>
+
+            <div class="features">
+                <div>✔ Report Local Problems</div>
+                <div>✔ Track Status</div>
+                <div>✔ Connect With Officers</div>
+                <div>✔ Build Smart Cities</div>
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+        <div class="form-panel">
+
+            <h2>Fill up Form</h2>
+            <p class="subtitle">Smart Public Complaint System</p>
+
+
+            <!-- Registration Form -->
+            <form id="registerForm">
+
+                <div class="name-row">
+                    <input type="text" id="firstName" placeholder="First Name" required>
+                    <input type="text" id="middleName" placeholder="Middle Name">
+                    <input type="text" id="lastName" placeholder="Last Name" required>
+                </div>
+
+                <div class="input-group">
+                    <input type="email" id="email" placeholder="Email Address" required>
+                </div>
+
+                <div class="input-group">
+                    <input type="password" id="password" placeholder="Create Password" required>
+                </div>
+
+                <div class="input-group">
+                    <textarea id="address" placeholder="Address"></textarea>
+                </div>
+
+                <div class="input-group">
+                    <select id="gender" required>
+                        <option value="">Select Gender</option>
+                        <option>Male</option>
+                        <option>Female</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="main">Register</button>
+
+                <div class="message" id="message"></div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        /* ===== Registration API ===== */
+        document.getElementById("registerForm").addEventListener("submit", async function (e) {
+            e.preventDefault();
+
+            const message = document.getElementById("message");
+            message.textContent = "Registering...";
+            message.className = "message";
+            message.style.color = "#cbd5e1";
+
+            const data = {
+                firstName: document.getElementById("firstName").value,
+                middleName: document.getElementById("middleName").value,
+                lastName: document.getElementById("lastName").value,
+                email: document.getElementById("email").value,
+                password: document.getElementById("password").value,
+                address: document.getElementById("address").value,
+                gender: document.getElementById("gender").value
+            };
+
+            try {
+                const response = await fetch("/api/register", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    message.textContent = "✅ " + result.message + " Redirecting to login...";
+                    message.className = "message success";
+                    this.reset();
+                    setTimeout(() => { window.location.href = "../login/login.html"; }, 2000);
+                } else {
+                    message.textContent = "❌ " + result.message;
+                    message.className = "message error";
+                }
+            } catch (err) {
+                message.textContent = "❌ Server error. Make sure the server is running.";
+                message.className = "message error";
+            }
+        });
+
+
+        /* ===== 3D Background ===== */
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+
+        const renderer = new THREE.WebGLRenderer({
+            canvas: document.getElementById("canvas"),
+            alpha: true
+        });
+
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        const geometry = new THREE.BoxGeometry();
+        const material = new THREE.MeshBasicMaterial({
+            color: 0x22d3ee,
+            wireframe: true
+        });
+
+        const cube = new THREE.Mesh(geometry, material);
+
+        scene.add(cube);
+        camera.position.z = 5;
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            cube.rotation.x += 0.01;
+            cube.rotation.y += 0.01;
+
+            renderer.render(scene, camera);
+        }
+
+        animate();
+
+    </script>
+<!-- Floating Chat Icon -->
+<div id="chatIcon">💬</div>
+
+<!-- Chat Window -->
+<div id="chatWindow">
+  <div id="chatHeader">
+    <span>🤖 CivicConnect Assistant</span>
+    <button id="closeBtn">✖</button>
+  </div>
+  <iframe src="../chatbot.html"></iframe>
+</div>
+
+<style>
+#chatIcon{
+  position:fixed;
+  bottom:25px;
+  right:25px;
+  width:60px;
+  height:60px;
+  background:linear-gradient(135deg,#22d3ee,#0ea5e9);
+  border-radius:50%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:28px;
+  cursor:pointer;
+  box-shadow:0 0 15px rgba(0,0,0,0.5);
+  z-index:9999;
+}
+
+#chatWindow{
+  position:fixed;
+  bottom:95px;
+  right:25px;
+  width:420px;
+  height:580px;
+  background:#020617;
+  border-radius:15px;
+  box-shadow:0 0 25px rgba(0,0,0,0.7);
+  display:none;
+  flex-direction:column;
+  overflow:hidden;
+  z-index:9999;
+}
+
+#chatHeader{
+  background:#020617;
+  color:#22d3ee;
+  padding:12px 15px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #1e293b;
+  font-weight:bold;
+}
+
+#chatHeader button{
+  background:none;
+  border:none;
+  color:#22d3ee;
+  font-size:18px;
+  cursor:pointer;
+}
+
+#chatWindow iframe{
+  width:100%;
+  height:100%;
+  border:none;
+}
+</style>
+
+<script>
+const chatIcon = document.getElementById("chatIcon");
+const chatWindow = document.getElementById("chatWindow");
+const closeBtn = document.getElementById("closeBtn");
+
+chatIcon.onclick = function(){
+  chatWindow.style.display = "flex";
+  chatIcon.style.display = "none";
+};
+
+closeBtn.onclick = function(){
+  chatWindow.style.display = "none";
+  chatIcon.style.display = "flex";
+};
+</script>
+</body>
+
+</html>

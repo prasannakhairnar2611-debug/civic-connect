@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - CivicConnect</title>
+
+    <link rel="stylesheet" href="../shared/theme.css">
+    <link rel="stylesheet" href="../shared/navbar.css">
+
+    <style>
+        /* ===== Page-specific ===== */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding-top: 80px;
+        }
+
+        /* ===== Glass Card ===== */
+        .login-card {
+            width: 400px;
+            padding: 45px;
+            border-radius: 25px;
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 60px rgba(0, 255, 255, 0.15);
+            text-align: center;
+        }
+
+        /* ===== Logo ===== */
+        .logo-text {
+            font-size: 28px;
+            font-weight: 700;
+            color: #22d3ee;
+            margin-bottom: 5px;
+        }
+
+        /* ===== Input ===== */
+        .input-group {
+            position: relative;
+            margin: 22px 0;
+        }
+
+        .input-group input {
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .input-group label {
+            position: absolute;
+            top: 50%;
+            left: 14px;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            pointer-events: none;
+            transition: 0.3s;
+            font-size: 14px;
+            background: rgba(2, 6, 23, 0.95);
+            padding: 0 5px;
+            border-radius: 4px;
+        }
+
+        .input-group input:focus+label,
+        .input-group input:valid+label {
+            top: -8px;
+            font-size: 12px;
+            color: #22d3ee;
+        }
+
+        /* ===== Password Eye ===== */
+        .eye {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            opacity: 0.7;
+        }
+
+        .eye:hover {
+            opacity: 1;
+        }
+
+        /* ===== Button ===== */
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(45deg, #06b6d4, #22d3ee);
+            color: #020617;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(34, 211, 238, 0.6);
+        }
+
+        /* ===== Divider ===== */
+        .divider {
+            margin: 25px 0;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        /* ===== Social ===== */
+        .social {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social button {
+            flex: 1;
+            padding: 11px;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .social button:hover {
+            background: rgba(34, 211, 238, 0.2);
+        }
+
+        /* ===== Links ===== */
+        .links {
+            margin-top: 18px;
+            font-size: 14px;
+            color: #cbd5e1;
+        }
+
+        .links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+        <a href="../home/home.html" class="nav-logo">CivicConnect</a>
+        <ul class="nav-menu">
+            <li><a href="../home/home.html">Home</a></li>
+            <li><a href="../about/about.html">About</a></li>
+            <li><a href="../register/register.html">Register</a></li>
+            <li><a href="../login/login.html" class="active-link">Login</a></li>
+            <li><a href="../contact/contact.html">Contact</a></li>
+        </ul>
+    </nav>
+    <script src="../shared/navbar.js"></script>
+
+
+    <div class="login-card">
+
+        <div class="logo-text">Complaint Portal</div>
+        <div class="subtitle">Public Complaint Management System</div>
+
+
+
+        <form id="loginForm">
+
+            <div class="input-group">
+                <input type="text" id="email" required>
+                <label>Email or Username</label>
+            </div>
+
+            <div class="input-group">
+                <input type="password" id="password" required>
+                <label>Password</label>
+                <span class="eye" onclick="togglePassword()">👁</span>
+            </div>
+
+            <button type="submit" class="login-btn">Login</button>
+
+            <div class="message" id="message"></div>
+
+        </form>
+
+        <div class="divider">or continue with</div>
+
+        <div class="social">
+            <button>Google</button>
+            <button>GitHub</button>
+        </div>
+
+        <div class="links">
+            <p><a href="#">Forgot Password?</a></p>
+            <p>New User? <a href="../register/register.html">Create Account</a></p>
+        </div>
+
+    </div>
+
+    <script>
+
+        /* show hide password */
+        function togglePassword() {
+            let pass = document.getElementById("password");
+            pass.type = pass.type === "password" ? "text" : "password";
+        }
+
+        /* ===== Login API ===== */
+        document.getElementById("loginForm").addEventListener("submit", async function (e) {
+            e.preventDefault();
+
+            const message = document.getElementById("message");
+            message.textContent = "Logging in...";
+            message.className = "message";
+            message.style.color = "#cbd5e1";
+
+            const data = {
+                email: document.getElementById("email").value,
+                password: document.getElementById("password").value
+            };
+
+            try {
+                const response = await fetch("/api/login", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    message.textContent = "✅ " + result.message;
+                    message.className = "message success";
+
+                    // Store logged-in user info
+                    localStorage.setItem("civicUser", JSON.stringify(result.user));
+
+                    // Redirect to complaint page after 1.5s
+                    setTimeout(() => {
+                        window.location.href = "../complaint/complaint.html";
+                    }, 1500);
+                } else {
+                    message.textContent = "❌ " + result.message;
+                    message.className = "message error";
+                }
+            } catch (err) {
+                message.textContent = "❌ Server error. Make sure the server is running.";
+                message.className = "message error";
+            }
+        });
+
+    </script>
+
+</body>
+
+</html>

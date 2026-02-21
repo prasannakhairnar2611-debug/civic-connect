@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Complaint - CivicConnect</title>
+
+    <link rel="stylesheet" href="../shared/theme.css">
+    <link rel="stylesheet" href="../shared/navbar.css">
+    <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY"></script>
+
+    <style>
+        /* ===== Page-specific ===== */
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 80px;
+        }
+
+        /* ===== Wrapper ===== */
+        .wrapper {
+            width: 1100px;
+            min-height: 650px;
+            margin: 20px 0 40px;
+        }
+
+        .steps {
+            margin-top: 25px;
+        }
+
+        .steps div {
+            margin: 10px 0;
+            font-size: 15px;
+        }
+
+        /* ===== Grid ===== */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        /* Inputs */
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group.full {
+            grid-column: 1/3;
+        }
+
+        textarea {
+            height: 90px;
+        }
+
+        /* ===== Responsive ===== */
+        @media(max-width:900px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .input-group.full {
+                grid-column: 1/2;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+        <a href="../home/home.html" class="nav-logo">CivicConnect</a>
+        <ul class="nav-menu">
+            <li><a href="../home/home.html">Home</a></li>
+            <li><a href="../about/about.html">About</a></li>
+            <li><a href="../register/register.html">Register</a></li>
+            <li><a href="../login/login.html">Login</a></li>
+            <li><a href="../contact/contact.html">Contact</a></li>
+        </ul>
+    </nav>
+    <script src="../shared/navbar.js"></script>
+
+
+    <div class="wrapper">
+
+        <!-- LEFT PANEL -->
+        <div class="info-panel">
+
+            <h1>Submit Complaint</h1>
+
+            <p>
+                Help improve your city by reporting public issues.
+                Your voice matters in building a better community.
+            </p>
+
+            <div class="steps">
+                <div>✔ Fill Complaint Details</div>
+                <div>✔ Upload Evidence</div>
+                <div>✔ Set Priority</div>
+                <div>✔ Track Resolution</div>
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT PANEL -->
+        <div class="form-panel">
+
+            <h2>CivicConnect</h2>
+            <p class="subtitle">Public Issue Reporting Portal</p>
+
+
+            <form id="complaintForm">
+
+                <div class="form-grid">
+
+                    <div class="input-group">
+                        <input type="text" id="name" placeholder="Full Name" required>
+                    </div>
+
+                    <div class="input-group">
+                        <input type="email" id="email" placeholder="Email Address" required>
+                    </div>
+
+                    <div class="input-group">
+                        <input type="tel" id="phone" placeholder="Phone Number" required>
+                    </div>
+
+                    <div class="input-group">
+                        <select id="category" required>
+                            <option value="">Select Category</option>
+                            <option>Road Issue</option>
+                            <option>Water Supply</option>
+                            <option>Electricity</option>
+                            <option>Garbage</option>
+                            <option>Street Light</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group full">
+                        <input type="text" id="location" placeholder="Location of Issue" required>
+                    </div>
+
+                    <div class="input-group full">
+                        <textarea id="description" placeholder="Describe the issue..." required></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <input type="file" id="image">
+                    </div>
+
+                    <div class="input-group">
+                        <select id="priority" required>
+                            <option value="">Priority Level</option>
+                            <option>Low</option>
+                            <option>Medium</option>
+                            <option>High</option>
+                        </select>
+                    </div>
+
+                </div>
+
+
+                <button type="submit" class="btn">Submit Complaint</button>
+
+                <div class="message" id="message"></div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        // ===== Login Guard =====
+        if (!localStorage.getItem("civicUser")) {
+            alert("Please login first to submit a complaint.");
+            window.location.href = "../login/login.html";
+        }
+
+        // Auto-fill user info if logged in
+        const storedUser = localStorage.getItem("civicUser");
+        if (storedUser) {
+            const user = JSON.parse(storedUser);
+            document.getElementById("name").value = user.name || "";
+            document.getElementById("email").value = user.email || "";
+        }
+
+        document.getElementById("complaintForm").addEventListener("submit", async function (e) {
+
+            e.preventDefault();
+
+            const message = document.getElementById("message");
+            message.textContent = "Submitting...";
+            message.className = "message";
+            message.style.color = "#cbd5e1";
+
+            const data = {
+                name: document.getElementById("name").value,
+                email: document.getElementById("email").value,
+                phone: document.getElementById("phone").value,
+                category: document.getElementById("category").value,
+                location: document.getElementById("location").value,
+                description: document.getElementById("description").value,
+                priority: document.getElementById("priority").value
+            };
+
+            try {
+                const response = await fetch("/api/complaints", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    message.textContent = "✅ " + result.message + " (ID: " + result.complaintId + ")";
+                    message.className = "message success";
+                    this.reset();
+                } else {
+                    message.textContent = "❌ " + result.message;
+                    message.className = "message error";
+                }
+            } catch (err) {
+                message.textContent = "❌ Server error. Make sure the server is running.";
+                message.className = "message error";
+            }
+
+        });
+
+    </script>
+<!-- Floating Chat Icon -->
+<div id="chatIcon">💬</div>
+
+<!-- Chat Window -->
+<div id="chatWindow">
+  <div id="chatHeader">
+    <span>🤖 CivicConnect Assistant</span>
+    <button id="closeBtn">✖</button>
+  </div>
+  <iframe src="../chatbot.html"></iframe>
+</div>
+
+<style>
+#chatIcon{
+  position:fixed;
+  bottom:25px;
+  right:25px;
+  width:60px;
+  height:60px;
+  background:linear-gradient(135deg,#22d3ee,#0ea5e9);
+  border-radius:50%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:28px;
+  cursor:pointer;
+  box-shadow:0 0 15px rgba(0,0,0,0.5);
+  z-index:9999;
+}
+
+#chatWindow{
+  position:fixed;
+  bottom:95px;
+  right:25px;
+  width:420px;
+  height:580px;
+  background:#020617;
+  border-radius:15px;
+  box-shadow:0 0 25px rgba(0,0,0,0.7);
+  display:none;
+  flex-direction:column;
+  overflow:hidden;
+  z-index:9999;
+}
+
+#chatHeader{
+  background:#020617;
+  color:#22d3ee;
+  padding:12px 15px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #1e293b;
+  font-weight:bold;
+}
+
+#chatHeader button{
+  background:none;
+  border:none;
+  color:#22d3ee;
+  font-size:18px;
+  cursor:pointer;
+}
+
+#chatWindow iframe{
+  width:100%;
+  height:100%;
+  border:none;
+}
+</style>
+
+<script>
+const chatIcon = document.getElementById("chatIcon");
+const chatWindow = document.getElementById("chatWindow");
+const closeBtn = document.getElementById("closeBtn");
+
+chatIcon.onclick = function(){
+  chatWindow.style.display = "flex";
+  chatIcon.style.display = "none";
+};
+
+closeBtn.onclick = function(){
+  chatWindow.style.display = "none";
+  chatIcon.style.display = "flex";
+};
+</script>
+
+<style>
+
+/* Box */
+.smart-box{
+  background:#0f172a;
+  color:white;
+  padding:25px;
+  border-radius:15px;
+  width:90%;
+  max-width:420px;
+  margin:25px auto;
+  text-align:center;
+  box-shadow:0 0 15px rgba(0,0,0,0.5);
+}
+
+/* Buttons */
+.smart-box button{
+  background:linear-gradient(135deg,#22d3ee,#0ea5e9);
+  border:none;
+  padding:8px 14px;
+  margin:8px 4px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:bold;
+  color:#020617;
+}
+
+/* Video */
+#video{
+  width:100%;
+  border-radius:10px;
+  background:black;
+  margin-top:10px;
+}
+
+/* Canvas */
+#canvas{
+  display:none;
+  width:100%;
+  margin-top:10px;
+  border-radius:10px;
+}
+
+/* Text */
+#locationText,#msg{
+  color:#22d3ee;
+  font-weight:bold;
+}
+
+</style>
+
+
+
+<style>
+
+.smart-box{
+  background:#0f172a;
+  color:white;
+  padding:25px;
+  border-radius:15px;
+  width:90%;
+  max-width:500px;
+  margin:25px auto;
+  text-align:center;
+  box-shadow:0 0 15px rgba(0,0,0,0.5);
+}
+
+.smart-box button{
+  background:linear-gradient(135deg,#22d3ee,#0ea5e9);
+  border:none;
+  padding:8px 14px;
+  margin:8px 4px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:bold;
+  color:#020617;
+}
+
+#map{
+  width:100%;
+  height:250px;
+  margin-top:15px;
+  border-radius:10px;
+}
+
+#video{
+  width:100%;
+  margin-top:10px;
+  border-radius:10px;
+  background:black;
+}
+
+#canvas{
+  display:none;
+  width:100%;
+  margin-top:10px;
+  border-radius:10px;
+}
+
+#locationText,#msg{
+  color:#22d3ee;
+  font-weight:bold;
+}
+
+</style>
+
+<!-- SMART LOCATION SECTION -->
+<div class="smart-box">
+
+  <h3>📍 Location & 📸 Photo</h3>
+
+  <button onclick="getLocation()">Get My Location</button>
+
+  <p id="locationText">Location not detected</p>
+
+  <!-- Hidden Fields -->
+  <input type="hidden" id="lat">
+  <input type="hidden" id="lng">
+
+  <!-- MAP -->
+  <div id="map"></div>
+
+  <!-- CAMERA -->
+  <video id="video" autoplay></video>
+  <canvas id="canvas"></canvas>
+
+  <div class="btns">
+    <button onclick="startCamera()">Open Camera</button>
+    <button onclick="takePhoto()">Capture</button>
+    <button onclick="stopCamera()">Close Camera</button>
+  </div>
+
+  <p id="msg"></p>
+
+</div>
+
+<style>
+
+.smart-box{
+  background:#0f172a;
+  color:white;
+  padding:25px;
+  border-radius:15px;
+  width:90%;
+  max-width:500px;
+  margin:25px auto;
+  text-align:center;
+  box-shadow:0 0 15px rgba(0,0,0,0.5);
+}
+
+.smart-box button{
+  background:linear-gradient(135deg,#22d3ee,#0ea5e9);
+  border:none;
+  padding:8px 14px;
+  margin:8px 4px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:bold;
+  color:#020617;
+}
+
+#map{
+  width:100%;
+  height:250px;
+  margin-top:15px;
+  border-radius:10px;
+}
+
+#video{
+  width:100%;
+  margin-top:10px;
+  border-radius:10px;
+  background:black;
+}
+
+#canvas{
+  display:none;
+  width:100%;
+  margin-top:10px;
+  border-radius:10px;
+}
+
+#locationText,#msg{
+  color:#22d3ee;
+  font-weight:bold;
+}
+
+</style>
+
+<script>
+
+let map;
+let marker;
+let stream;
+
+// GPS + Map
+function getLocation(){
+
+  if(!navigator.geolocation){
+    alert("GPS not supported");
+    return;
+  }
+
+  navigator.geolocation.getCurrentPosition(position=>{
+
+    let lat = position.coords.latitude;
+    let lng = position.coords.longitude;
+
+    document.getElementById("lat").value = lat;
+    document.getElementById("lng").value = lng;
+
+    document.getElementById("locationText").innerText =
+      "Lat: "+lat.toFixed(6)+" , Lng: "+lng.toFixed(6);
+
+    initMap(lat,lng);
+
+  },()=>{
+
+    alert("Location permission denied");
+
+  });
+
+}
+
+// Initialize Map
+function initMap(lat,lng){
+
+  const location = {lat:lat, lng:lng};
+
+  map = new google.maps.Map(document.getElementById("map"),{
+    zoom:15,
+    center:location
+  });
+
+  marker = new google.maps.Marker({
+    position:location,
+    map:map
+  });
+
+}
+
+// CAMERA
+function startCamera(){
+
+  navigator.mediaDevices.getUserMedia({ video:true })
+  .then(s=>{
+    stream = s;
+    document.getElementById("video").srcObject = stream;
+    document.getElementById("msg").innerText="Camera started ✅";
+  })
+  .catch(()=>{
+    document.getElementById("msg").innerText="Camera denied ❌";
+  });
+
+}
+
+function takePhoto(){
+
+  if(!stream) return;
+
+  const v = document.getElementById("video");
+  const c = document.getElementById("canvas");
+
+  c.style.display="block";
+  c.width = v.videoWidth;
+  c.height = v.videoHeight;
+
+  c.getContext("2d").drawImage(v,0,0);
+
+  document.getElementById("msg").innerText="Photo captured 📸";
+
+}
+
+function stopCamera(){
+
+  if(stream){
+    stream.getTracks().forEach(t=>t.stop());
+    stream=null;
+    document.getElementById("video").srcObject=null;
+    document.getElementById("msg").innerText="Camera closed";
+  }
+
+}
+
+</script>
+</body>
+
+</html>

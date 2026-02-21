@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - CivicConnect</title>
+
+    <link rel="stylesheet" href="../shared/theme.css">
+    <link rel="stylesheet" href="../shared/navbar.css">
+
+    <style>
+        /* ===== Page-specific ===== */
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 40px auto;
+        }
+
+        .flex-container {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 30px;
+        }
+
+        /* ===== Info Panel ===== */
+        .contact-info h2 {
+            color: #22d3ee;
+            margin-bottom: 15px;
+        }
+
+        .contact-info p {
+            color: #cbd5e1;
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+
+        .contact-info strong {
+            color: white;
+        }
+
+        .hours {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        /* ===== Form Panel ===== */
+        .contact-form h2 {
+            color: #22d3ee;
+            margin-bottom: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        textarea {
+            height: 120px;
+        }
+
+        /* ===== Responsive ===== */
+        @media(max-width:900px) {
+            .flex-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+        <a href="../home/home.html" class="nav-logo">CivicConnect</a>
+        <ul class="nav-menu">
+            <li><a href="../home/home.html">Home</a></li>
+            <li><a href="../about/about.html">About</a></li>
+            <li><a href="../register/register.html">Register</a></li>
+            <li><a href="../login/login.html">Login</a></li>
+            <li><a href="../contact/contact.html" class="active-link">Contact</a></li>
+        </ul>
+    </nav>
+    <script src="../shared/navbar.js"></script>
+
+
+    <!-- ===== HEADER ===== -->
+    <header>
+        <h1>Contact Us</h1>
+        <p>We're here to help. Reach out to the CivicConnect team.</p>
+    </header>
+
+
+    <!-- ===== MAIN ===== -->
+    <div class="container">
+
+        <div class="flex-container">
+
+            <!-- LEFT INFO -->
+            <div class="card contact-info">
+
+                <h2>Contact Information</h2>
+
+                <p><strong>📍 Office Address:</strong><br> CivicConnect Office, Sector-7, Dhule, Maharashtra</p>
+
+                <p><strong>📧 Email:</strong><br> support@civicconnect.in</p>
+
+                <p><strong>📞 Phone:</strong><br> +91 9876543210</p>
+
+                <p><strong>🌐 Website:</strong><br> www.civicconnect.in</p>
+
+                <div class="hours">
+                    <p><strong>⏰ Working Hours:</strong></p>
+                    <p>Monday – Friday: 9:00 AM – 6:00 PM</p>
+                    <p>Saturday: 10:00 AM – 2:00 PM</p>
+                    <p>Sunday: Closed</p>
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT FORM -->
+            <div class="card contact-form">
+
+                <h2>Send Us a Message</h2>
+
+                <form id="contactForm">
+
+                    <div class="form-group">
+                        <input type="text" id="name" placeholder="Full Name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <input type="email" id="email" placeholder="Email Address" required>
+                    </div>
+
+                    <div class="form-group">
+                        <input type="tel" id="phone" placeholder="Phone Number">
+                    </div>
+
+                    <div class="form-group">
+                        <input type="text" id="complaintId" placeholder="Complaint ID (Optional)">
+                    </div>
+
+                    <div class="form-group">
+                        <input type="text" id="subject" placeholder="Subject" required>
+                    </div>
+
+                    <div class="form-group">
+                        <textarea id="message" placeholder="Write your message..." required></textarea>
+                    </div>
+
+                    <button type="submit">Send Message</button>
+
+                    <div id="formMessage" style="margin-top:12px; text-align:center; font-weight:600;"></div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+<!-- Feedback & Rating Section -->
+<div class="feedback-box">
+
+  <h3>⭐ Feedback & Rating</h3>
+  <p>Help us improve our service</p>
+
+  <!-- Stars -->
+  <div class="stars" id="stars">
+
+    <span data-value="1">★</span>
+    <span data-value="2">★</span>
+    <span data-value="3">★</span>
+    <span data-value="4">★</span>
+    <span data-value="5">★</span>
+
+  </div>
+
+  <!-- Feedback Text -->
+  <textarea id="feedbackText" placeholder="Write your feedback here..."></textarea>
+
+  <!-- Submit Button -->
+  <button onclick="submitFeedback()">Submit Feedback</button>
+
+  <!-- Message -->
+  <p id="feedbackMsg"></p>
+
+</div>
+
+<style>
+
+/* Feedback Box */
+.feedback-box{
+  background:#0f172a;
+  color:white;
+  padding:25px;
+  border-radius:15px;
+  width:90%;
+  max-width:400px;
+  margin:30px auto;
+  text-align:center;
+  box-shadow:0 0 15px rgba(0,0,0,0.5);
+}
+
+/* Stars */
+.stars span{
+  font-size:35px;
+  cursor:pointer;
+  color:#475569;
+  transition:0.3s;
+}
+
+.stars span.active{
+  color:#facc15;
+}
+
+/* Textarea */
+.feedback-box textarea{
+  width:100%;
+  height:80px;
+  margin:15px 0;
+  padding:10px;
+  border:none;
+  border-radius:8px;
+  resize:none;
+  outline:none;
+  background:#020617;
+  color:white;
+}
+
+/* Button */
+.feedback-box button{
+  background:linear-gradient(135deg,#22d3ee,#0ea5e9);
+  border:none;
+  padding:10px 20px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:bold;
+  color:#020617;
+}
+
+.feedback-box button:hover{
+  opacity:0.85;
+}
+
+/* Message */
+#feedbackMsg{
+  margin-top:10px;
+  color:#22d3ee;
+  font-weight:bold;
+}
+
+</style>
+
+<script>
+
+let rating = 0;
+const stars = document.querySelectorAll("#stars span");
+const msg = document.getElementById("feedbackMsg");
+
+// Star click
+stars.forEach(star => {
+
+  star.addEventListener("click", ()=>{
+
+    rating = star.getAttribute("data-value");
+
+    stars.forEach(s => {
+      s.classList.toggle("active", s.getAttribute("data-value") <= rating);
+    });
+
+  });
+
+});
+
+// Submit
+function submitFeedback(){
+
+  const text = document.getElementById("feedbackText").value;
+
+  if(rating == 0){
+    msg.innerText = "Please select rating ⭐";
+    return;
+  }
+
+  if(text.trim() === ""){
+    msg.innerText = "Please write feedback ✍";
+    return;
+  }
+
+  // Save locally (optional)
+  localStorage.setItem("lastRating", rating);
+  localStorage.setItem("lastFeedback", text);
+
+  msg.innerText = "Thank you for your feedback 💙";
+
+  document.getElementById("feedbackText").value = "";
+
+}
+
+</script>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        &copy; 2026 CivicConnect | Smart Public Complaint System
+    </footer>
+
+    <script>
+
+        document.getElementById("contactForm").addEventListener("submit", async function (e) {
+            e.preventDefault();
+
+            const msg = document.getElementById("formMessage");
+            msg.textContent = "Sending...";
+            msg.style.color = "#cbd5e1";
+
+            const data = {
+                name: document.getElementById("name").value,
+                email: document.getElementById("email").value,
+                phone: document.getElementById("phone").value,
+                complaintId: document.getElementById("complaintId").value,
+                subject: document.getElementById("subject").value,
+                message: document.getElementById("message").value
+            };
+
+            try {
+                const response = await fetch("/api/contact", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    msg.textContent = "✅ " + result.message;
+                    msg.style.color = "#22c55e";
+                    this.reset();
+                } else {
+                    msg.textContent = "❌ " + result.message;
+                    msg.style.color = "#ef4444";
+                }
+            } catch (err) {
+                msg.textContent = "❌ Server error. Make sure the server is running.";
+                msg.style.color = "#ef4444";
+            }
+        });
+
+    </script>
+<!-- Floating Chat Icon -->
+<div id="chatIcon">💬</div>
+
+<!-- Chat Window -->
+<div id="chatWindow">
+  <div id="chatHeader">
+    <span>🤖 CivicConnect Assistant</span>
+    <button id="closeBtn">✖</button>
+  </div>
+  <iframe src="../chatbot.html"></iframe>
+</div>
+
+<style>
+#chatIcon{
+  position:fixed;
+  bottom:25px;
+  right:25px;
+  width:60px;
+  height:60px;
+  background:linear-gradient(135deg,#22d3ee,#0ea5e9);
+  border-radius:50%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:28px;
+  cursor:pointer;
+  box-shadow:0 0 15px rgba(0,0,0,0.5);
+  z-index:9999;
+}
+
+#chatWindow{
+  position:fixed;
+  bottom:95px;
+  right:25px;
+  width:420px;
+  height:580px;
+  background:#020617;
+  border-radius:15px;
+  box-shadow:0 0 25px rgba(0,0,0,0.7);
+  display:none;
+  flex-direction:column;
+  overflow:hidden;
+  z-index:9999;
+}
+
+#chatHeader{
+  background:#020617;
+  color:#22d3ee;
+  padding:12px 15px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #1e293b;
+  font-weight:bold;
+}
+
+#chatHeader button{
+  background:none;
+  border:none;
+  color:#22d3ee;
+  font-size:18px;
+  cursor:pointer;
+}
+
+#chatWindow iframe{
+  width:100%;
+  height:100%;
+  border:none;
+}
+</style>
+
+<script>
+const chatIcon = document.getElementById("chatIcon");
+const chatWindow = document.getElementById("chatWindow");
+const closeBtn = document.getElementById("closeBtn");
+
+chatIcon.onclick = function(){
+  chatWindow.style.display = "flex";
+  chatIcon.style.display = "none";
+};
+
+closeBtn.onclick = function(){
+  chatWindow.style.display = "none";
+  chatIcon.style.display = "flex";
+};
+</script>
+</body>
+
+</html>

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - CivicConnect</title>
+
+    <link rel="stylesheet" href="../shared/theme.css">
+    <link rel="stylesheet" href="../shared/navbar.css">
+
+    <style>
+        /* ===== Page-specific styles ===== */
+        .about-card {
+            text-align: center;
+        }
+
+        .about-card h2 {
+            color: #22d3ee;
+            margin-bottom: 15px;
+        }
+
+        .about-card p {
+            color: #cbd5e1;
+            line-height: 1.7;
+            font-size: 16px;
+        }
+
+        /* ===== Info Grid ===== */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .info-box {
+            background: rgba(2, 6, 23, 0.9);
+            padding: 25px;
+            border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .info-box:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 0 25px rgba(34, 211, 238, 0.4);
+        }
+
+        .info-box h3 {
+            color: #22d3ee;
+            margin-bottom: 10px;
+        }
+
+        .info-box p {
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        /* ===== Timeline ===== */
+        .timeline {
+            margin-top: 50px;
+        }
+
+        .timeline h2 {
+            text-align: center;
+            color: #22d3ee;
+            margin-bottom: 25px;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .timeline-dot {
+            width: 14px;
+            height: 14px;
+            background: #22d3ee;
+            border-radius: 50%;
+            margin-top: 5px;
+            box-shadow: 0 0 10px #22d3ee;
+        }
+
+        .timeline-content {
+            background: rgba(2, 6, 23, 0.9);
+            padding: 18px 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            flex: 1;
+        }
+
+        .timeline-content h4 {
+            margin-bottom: 5px;
+            color: white;
+        }
+
+        .timeline-content p {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        /* ===== Contact Strip ===== */
+        .contact-strip {
+            margin-top: 50px;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+        }
+
+        .contact-box {
+            background: rgba(2, 6, 23, 0.9);
+            padding: 18px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            font-size: 14px;
+            color: #cbd5e1;
+        }
+
+        /* ===== Container ===== */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+
+        /* ===== Responsive ===== */
+        @media(max-width:900px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-strip {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline-item {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+        <a href="../home/home.html" class="nav-logo">CivicConnect</a>
+        <ul class="nav-menu">
+            <li><a href="../home/home.html">Home</a></li>
+            <li><a href="../about/about.html" class="active-link">About</a></li>
+            <li><a href="../register/register.html">Register</a></li>
+            <li><a href="../login/login.html">Login</a></li>
+            <li><a href="../contact/contact.html">Contact</a></li>
+        </ul>
+    </nav>
+    <script src="../shared/navbar.js"></script>
+
+    <!-- ===== HEADER ===== -->
+    <header>
+        <h1>About CivicConnect</h1>
+        <p>Smart Public Complaint Management System</p>
+    </header>
+
+
+    <!-- ===== MAIN ===== -->
+    <div class="container">
+
+        <!-- ABOUT CARD -->
+        <div class="card about-card">
+
+            <h2>Who We Are</h2>
+
+            <p>
+                CivicConnect is a digital platform that empowers citizens
+                to report public issues easily and enables authorities
+                to resolve them efficiently using modern technology.
+            </p>
+
+        </div>
+
+
+        <!-- INFO GRID -->
+        <div class="info-grid">
+
+            <div class="info-box">
+                <h3>🚀 Our Mission</h3>
+                <p>To create transparent and efficient communication between citizens and authorities.</p>
+            </div>
+
+            <div class="info-box">
+                <h3>💡 Our Vision</h3>
+                <p>Building smart, responsive, and sustainable cities.</p>
+            </div>
+
+            <div class="info-box">
+                <h3>🔐 Our Values</h3>
+                <p>Integrity, accountability, innovation, and public trust.</p>
+            </div>
+
+        </div>
+
+
+        <!-- TIMELINE -->
+        <div class="timeline">
+
+            <h2>Our Journey</h2>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h4>2023 — Project Started</h4>
+                    <p>Initial research and planning phase.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h4>2024 — Platform Launch</h4>
+                    <p>Public access to online complaint services.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h4>2025 — System Upgrade</h4>
+                    <p>AI-powered tracking and faster response.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h4>2026 — Expansion</h4>
+                    <p>Serving multiple cities nationwide.</p>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- CONTACT STRIP -->
+        <div class="contact-strip">
+
+            <div class="contact-box">📍 Dhule, Maharashtra</div>
+            <div class="contact-box">📧 support@pcms.com</div>
+            <div class="contact-box">📞 +91 9876543210</div>
+            <div class="contact-box">🌐 www.pcms.com</div>
+            <div class="contact-box">⏰ Mon–Fri: 9AM–6PM</div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        © 2026 CivicConnect | Smart Public Complaint Management System
+    </footer>
+
+<!-- Floating Chat Icon -->
+<div id="chatIcon">💬</div>
+
+<!-- Chat Window -->
+<div id="chatWindow">
+  <div id="chatHeader">
+    <span>🤖 CivicConnect Assistant</span>
+    <button id="closeBtn">✖</button>
+  </div>
+  <iframe src="../chatbot.html"></iframe>
+</div>
+
+<style>
+#chatIcon{
+  position:fixed;
+  bottom:25px;
+  right:25px;
+  width:60px;
+  height:60px;
+  background:linear-gradient(135deg,#22d3ee,#0ea5e9);
+  border-radius:50%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:28px;
+  cursor:pointer;
+  box-shadow:0 0 15px rgba(0,0,0,0.5);
+  z-index:9999;
+}
+
+#chatWindow{
+  position:fixed;
+  bottom:95px;
+  right:25px;
+  width:420px;
+  height:580px;
+  background:#020617;
+  border-radius:15px;
+  box-shadow:0 0 25px rgba(0,0,0,0.7);
+  display:none;
+  flex-direction:column;
+  overflow:hidden;
+  z-index:9999;
+}
+
+#chatHeader{
+  background:#020617;
+  color:#22d3ee;
+  padding:12px 15px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #1e293b;
+  font-weight:bold;
+}
+
+#chatHeader button{
+  background:none;
+  border:none;
+  color:#22d3ee;
+  font-size:18px;
+  cursor:pointer;
+}
+
+#chatWindow iframe{
+  width:100%;
+  height:100%;
+  border:none;
+}
+</style>
+
+<script>
+const chatIcon = document.getElementById("chatIcon");
+const chatWindow = document.getElementById("chatWindow");
+const closeBtn = document.getElementById("closeBtn");
+
+chatIcon.onclick = function(){
+  chatWindow.style.display = "flex";
+  chatIcon.style.display = "none";
+};
+
+closeBtn.onclick = function(){
+  chatWindow.style.display = "none";
+  chatIcon.style.display = "flex";
+};
+</script>
+</body>
+
+</html>
